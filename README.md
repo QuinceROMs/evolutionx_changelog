@@ -1,6 +1,15 @@
 Evolution X - device tree changelog
 ===================================
 
+2026.12.03
+----------
+- updated Umbra to v0.98.27
+- thermal: the Pixel thermal HAL sets trip points on 20 thermal zones and is woken when one is crossed, instead of polling them every 2 s
+- the pick-up gesture sensor is reported as one-shot, the reporting mode the framework expects for it
+- kernel: synced with LineageOS - new CSIPHY settings for the cameras, of_node leak fixes in the fuel gauge driver and the upstream cgroup freezer fixes, which replace our own fix
+- hardware/oplus: updated translations from LineageOS.
+
+
 2026.11.26
 ----------
 - face unlock:
