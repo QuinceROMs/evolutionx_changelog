@@ -1,6 +1,15 @@
 Evolution X - device tree changelog
 ===================================
 
+2026.12.06
+----------
+- updated Umbra to v0.99.1
+- synced with LineageOS - the sensors HAL is now sensors.udfps, and the fallback calibration of the pop-up camera hall sensor is fixed
+- kernel: fixed 11 more CVEs - BPF, ext4, networking (UDP, IGMP, netfilter, routing, zerocopy), AIO, POSIX CPU timers, the OSQ lock and the USB MIDI gadget
+- kernel: 5 security fixes from Qualcomm's msm-4.14 branch for the GPU driver (KGSL) and QRTR
+- kernel: dropped the Pixel UFS power tweaks (hibern8, clock gating and scaling, UniPro mode, PHY power tracking) - UFS power management follows the Qualcomm driver again.
+
+
 2026.12.03
 ----------
 - updated Umbra to v0.98.27
