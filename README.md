@@ -1,23 +1,28 @@
 Evolution X - device tree changelog
 ===================================
 
-2026.12.13
+2026.12.14
 ----------
 - updated Umbra to v0.99.10
-- guacamoleb: replaced the stock primary audio HAL with a build from reconstructed OnePlus sources ported to the current LineageOS audio base, keeping the OnePlus audio and ultrasound features
-- audio: fixed karaoke stream tracking and cleanup, USB route updates, ultrasound error handling, car-call muting and scene matching in the OnePlus extensions
-- audio: speaker channel orientation is reapplied after call routing changes, so left and right do not stay reversed after voice chat in a game
 - audio: fixed HAL crashes during phone call routing and ultrasound startup, restoring call audio and proximity detection
 - audio: bounds checked ultrasound calibration and monitoring buffers
 - enabled kernel messages in logd for bug reports
+- kernel: ultrasound DSP requests share the AFE transaction lock and clear stale error status before sending
+- kernel: speaker amplifier calibration sends the actual payload length and reports DSP errors instead of always returning success.
+
+
+2026.12.13
+----------
+- updated Umbra to v0.99.8-spr10
+- guacamoleb: replaced the stock primary audio HAL with a build from reconstructed OnePlus sources ported to the current LineageOS audio base, keeping the OnePlus audio and ultrasound features
+- audio: fixed karaoke stream tracking and cleanup, USB route updates, ultrasound error handling, car-call muting and scene matching in the OnePlus extensions
+- audio: speaker channel orientation is reapplied after call routing changes, so left and right do not stay reversed after voice chat in a game
 - Bluetooth audio: a ready Android A2DP session is used without first waiting for the QTI service
 - kernel: backported more applicable CVE fixes from 2019–2026 - ext4, f2fs, exFAT, USB audio and HID, networking, binder, KGSL, Wi-Fi, memory management and locking
 - kernel: added the Kryo 485 TLBI workaround and extended BHB mitigation to classic BPF JIT programs
 - kernel: fixed locking around ashmem size, protection and mapping changes
 - kernel: lost storage runtime-resume requests are retried, including pending UFS I/O after system resume - lost requests could leave the storage queue suspended with I/O blocked, a likely cause of the black-screen hangs
 - kernel: a rejected speaker channel swap on one DSP path no longer prevents it from being applied to the remaining paths
-- kernel: ultrasound DSP requests share the AFE transaction lock and clear stale error status before sending
-- kernel: speaker amplifier calibration sends the actual payload length and reports DSP errors instead of always returning success
 - kernel: backported fixes for timer interrupt starvation, timekeeping, GLINK, filesystem handling, routing, WireGuard, DMA fences and copy-on-write TLB invalidation
 - kernel: tightened USB audio descriptor and mixer validation, and fixed NCM tethering packet parsing and TX timer restart
 - kernel (KernelSU builds): updated KernelSU Next with the upstream policy permission fix - changing SELinux policy now requires load_policy permission instead of only root uid
