@@ -1,6 +1,34 @@
 Evolution X - device tree changelog
 ===================================
 
+2026.12.18
+----------
+- updated Umbra to v0.99.15 and allowed the adaptive equalizer to detect track changes through Android media sessions
+- audio HAL: moved from HIDL 6.0 to Core 7.1 and Effects 7.0, keeping the reconstructed OnePlus primary HAL and audio service on ARM32
+  - fixed false PCM underrun reports in the Qualcomm playback code and a race that could free a SoundTrigger session while the audio HAL was still reading from it
+  - fixed OnePlus speaker routing after voice chat and corrected left/right channel order at 270° on the low-latency speaker path
+  - reduced the real-time playback buffer from 512 to 16 ms to limit queued audio when toggling the microphone in games
+- SoundTrigger: replaced HIDL 2.0 with AIDL V4 and ported the OnePlus changes reconstructed from OxygenOS 12.1 H.41 to the newer Qualcomm code in LineageOS 24.0
+  - fixed lost hotword detections in the Qualcomm GCS backend and stopped buffered capture before restarting recognition
+  - fixed automatic DSP selection in the OnePlus playback and charging policy so models tied to one DSP no longer block other models from switching
+- sensors: ported the reconstructed OnePlus H.41 sensor extensions to Qualcomm's newer SSC base for Android 17, including both ARM64 sub-HALs and seven companion libraries
+  - fixed direct channel cleanup after a sensor DSP reset in the Qualcomm HAL and rejected incomplete accelerometer, gyroscope and magnetometer samples
+  - fixed lost or out-of-order OnePlus proximity events when the screen or audio route changes, kept the previous source active until its replacement starts and fixed wake lock retries
+- audio: corrected microphone, USB capture and earpiece mixer settings and removed unsupported A2DP input and Dolby call listener entries
+- started the sensor RPC service with the other HALs and fixed false errors when closing audio and sensor DSP modules
+- Wi-Fi Display: removed an invalid native library requirement from WfdService
+- hardware/oplus: synced shared sensor plugins, accessory support and translations with LineageOS
+- kernel: handled missing coordinates on the first tap after resume, which could prevent double tap to wake on the OnePlus 7
+- kernel: corrected audio proxy and loopback routing, waited for DSP confirmation of channel mixer changes and skipped speaker calibration during ultrasonic proximity sensing
+- kernel: fixed UFS resume handling when the controller is still asleep and handled unavailable battery charge termination current
+- kernel: backported FUSE-BPF and enabled BTF for Android tracing, including DMA-BUF, GPU activity and memory accounting
+- kernel: backported fixes for eight networking CVEs
+  - TCP: fixed queue cleanup after a failed listen() and bounded retransmission timers (CVE-2026-146043, CVE-2026-146219, CVE-2026-146220)
+  - IPsec: fixed policy matching for IPv6 atomic fragments and state handling during migration and rollback (CVE-2026-146029, CVE-2026-146151, CVE-2026-146152)
+  - sockets: enforced filter locks when detaching reuseport BPF programs and fixed lock initialization in cloned sockets (CVE-2026-146204, CVE-2026-146208)
+- kernel: stopped counting idle time toward the mobile data transmit timeout.
+
+
 2026.12.14
 ----------
 - updated Umbra to v0.99.10
