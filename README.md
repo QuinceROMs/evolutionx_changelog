@@ -1,6 +1,41 @@
 Evolution X - device tree changelog
 ===================================
 
+2026.12.24
+----------
+- kernel: moved from Qualcomm's Linux 4.14 to Linux 7.3.11 - based on Neptune by 0wnerDied, with the OnePlus drivers and features of our 4.14 kernel ported to it
+  - camera: ported the Qualcomm Spectra camera stack, so OnePlus Camera keeps working with its original HAL
+  - display: ported the hardware color blocks and the display rotator - HDR10 video and landscape playback stay off the GPU, as on 4.14
+  - audio: ported call calibration, Bluetooth calls, ultrasonic proximity sensing and "Hey Google" detection on the voice DSP
+  - charging: ported Dash Charge with the current and temperature limits of the 4.14 kernel, and Warp Charge for the 7T series
+  - memory: enabled multi-gen LRU, which chooses better which pages to free when memory runs low
+  - security: carried over the GrapheneOS hardening and the Baseband-guard LSM, and turned on more kernel hardening options
+  - carried over KernelSU Next v3.4.2, SuSFS v2.4.0, the GPU overclock and the 6 GB zram
+- adapted init, power hints and sepolicy to the 7.3 kernel
+- the kernel log now survives a hang - hold the power key until the phone restarts, then run `adb exec-out cat /sys/fs/pstore/dmesg-ramoops-0 > log.txt` before restarting again (no root needed)
+- updated Umbra to v0.99.35
+- Bluetooth audio: rebuilt the A2DP offload libraries for Android 17 - they use its Bluetooth audio interface directly, recover from failed encoder setup and handle late replies and disconnects
+- Bluetooth audio: SBC can now use 48 kHz and Dual Channel with receivers that support them
+- audio: moved the primary audio HAL to /vendor/lib/hw, where the volume listener effect looks for it
+- audio: removed policy and platform entries the HAL does not recognize
+- SoundTrigger: a voice DSP that fails to start no longer blocks loading the hotword model until the audio HAL restarts
+- SoundTrigger: hotword capture has its own audio policy settings and also works with Bluetooth A2DP offload turned off
+- video recording: sound is now recorded at 192 kbps instead of 156 kbps in 720p, 4K and front camera videos, the same as in rear 1080p
+- OnePlus Camera: its background services start after the first unlock instead of failing before it, and no longer open an unused JPEG channel
+- added the missing touchscreen and charger firmware for the 7T (project 19863) and 7T Pro 5G (project 19861)
+- fixed in the second build of the day:
+  - modem: fixed restarts caused by a modem crash when the phone goes to sleep
+  - charging: fixed slow charging with Dash chargers and the wrong charging current shown on screen
+  - display: fixed red and blue being swapped for a moment when switching between apps
+  - display: removed the flash of full brightness when the screen turns on and when unlocking with a fingerprint
+  - display: adaptive brightness no longer goes down to the minimum in a dim room and changes more smoothly
+  - touchscreen: added support for aftermarket OnePlus 7 screens with a copy of the S3706 touch controller, which did not respond to touch - please report if yours still does not
+  - vibration: made all vibrations stronger by driving the motor at its resonant frequency
+  - flashlight: the brightness control works again
+  - screen recording: fixed empty recordings
+  - performance: CPU and memory clocks are raised again on touch and app launch, as on 4.14.
+
+
 2026.12.18
 ----------
 - updated Umbra to v0.99.15 and allowed the adaptive equalizer to detect track changes through Android media sessions
