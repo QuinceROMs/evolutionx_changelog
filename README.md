@@ -1,6 +1,21 @@
 Evolution X - device tree changelog
 ===================================
 
+2026.12.27
+----------
+- kernel: the phone reaches its deepest sleep state again with the screen off - the modem crash fix in the second build of 2026.12.24 kept it from doing so, which could drain the battery faster
+- kernel: the power rails of the Wi-Fi and Bluetooth chip run in low power mode, as on 4.14
+- charging: a charger or computer connected while the phone is asleep is detected right away - previously it could stay unnoticed until the cable was plugged in again
+- charging: fixed the charging current jumping between 3 A and 0.5 A every few seconds with long cables and USB ports
+- charging: fixed a cable that was sometimes not detected when it was plugged back in quickly
+- audio: fixed robotic sound on the low-latency path used by games
+- audio: fixed memory errors in the primary audio HAL
+- sensors: the proximity sensor no longer goes silent until the sensor service restarts
+- display: adaptive brightness reacts right away when the screen turns on in a brighter place, and reaches full brightness within 2 seconds
+- touchscreen: replaced the generic driver of the S3706 controller (OnePlus 7 and 7T) with one based on the OnePlus 4.14 driver, because the fix for aftermarket screens in the previous build was not enough - please report if yours still does not respond to touch
+- hardware/oplus: added the framework methods that OHealth and other OnePlus and OPPO apps expect - OHealth no longer crashes on start, and scrolling works in apps built with the OPPO interface library.
+
+
 2026.12.24
 ----------
 - kernel: moved from Qualcomm's Linux 4.14 to Linux 7.3.11 - based on Neptune by 0wnerDied, with the OnePlus drivers and features of our 4.14 kernel ported to it
