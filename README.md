@@ -1,6 +1,25 @@
 Evolution X - device tree changelog
 ===================================
 
+2026.12.29
+----------
+- USB: devices powered by the phone work again, such as USB-C headphones and flash drives - the port kept cutting their power as soon as they were plugged in
+- USB: raised the output current limit from 1 A to 1.5 A, as on 4.14
+- kernel: the USB controller is switched off when no cable is connected - this lowers power use while the phone is awake, by about 0.12 W with the screen on
+- kernel: moving the alert slider back and forth soon after boot no longer restarts the phone into fastboot
+- kernel: after a crash the phone restarts normally instead of waiting in fastboot, as on 4.14
+- camera: the camera and flashlight no longer stop working when the phone goes to sleep while the camera is in use - the front camera could stay unavailable until a restart
+- calls: the microphone no longer goes silent after switching a call to the speaker
+- charging: the status no longer flips between charging and not charging when the battery is almost full
+- fingerprint: unlocking works again while Extra dim is on
+- camera: fixed a crash after taking a photo of a dark scene with bright spots
+- calls: fixed a sound service crash when a call started right after "Hey Google"
+- calls: the volume of calls in messaging apps is set by the audio DSP again, as on 4.14 - this stops two errors logged every 20 ms during such calls
+- audio: the digital loopback meant for wireless display sound passes audio now - not tested with a TV yet
+- kernel: fixed a crash when the wake word stream of the audio DSP was opened
+- updated Umbra to v0.99.38.
+
+
 2026.12.27
 ----------
 - kernel: the phone reaches its deepest sleep state again with the screen off - the modem crash fix in the second build of 2026.12.24 kept it from doing so, which could drain the battery faster
